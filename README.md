@@ -1,7 +1,7 @@
-# agent-trace-metrics
+# Scoring agent execution traces
 
-Deterministic, dependency-free evaluation metrics for AI agents — scored on
-execution **traces**, not just final answers.
+Score an agent's execution trace alongside its final answer. The metrics
+are deterministic and run without external dependencies.
 
 ## Why
 
@@ -63,23 +63,7 @@ agent-trace-metrics/
 
 ## How it fits together
 
-```mermaid
-flowchart LR
-    subgraph Agent under test
-        P[generate_plan] --> E[execute_plan]
-        E --> T1[search_flights]
-        E --> T2[compare_prices]
-        E --> T3[book_flight]
-    end
-    E --> TR[(Trace: plan + tool calls + final output)]
-    G[Golden: expected tools,\nsuccess keywords] --> M
-    TR --> M{{6 metrics}}
-    M --> R[MetricResult: score + reason]
-
-    CG[ConversationalGolden] --> S[ConversationSimulator]
-    B[BookingChatbot] <--> S
-    S --> C[Transcript] --> CM{{completeness + relevancy}} --> R
-```
+![Scoring agent execution traces · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
